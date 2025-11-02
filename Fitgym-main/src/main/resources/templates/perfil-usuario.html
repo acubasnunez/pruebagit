@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Estilos/sidebar-common.css}">
+    <link rel="stylesheet" th:href="@{/Estilos/perfil-usuario-styles.css}">
+    <script>
+        (function() {
+            const expanded = localStorage.getItem('sidebarExpanded') === 'true';
+            if (expanded) {
+                document.documentElement.style.setProperty('--sidebar-width', '16rem');
+            } else {
+                document.documentElement.style.setProperty('--sidebar-width', '5rem');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen bg-gray-200">
+        <!-- Incluir sidebar dinámico -->
+        <div th:replace="~{fragments/sidebar :: sidebar('perfil')}"></div>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="flex justify-between items-center p-4 bg-white border-b shadow-sm">
+                <div class="flex items-center gap-4">
+                    <button id="menu-button" class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    <div class="text-xl font-semibold text-gray-800">Mi Perfil</div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Header con info del usuario -->
+                    <div class="user-profile-header">
+                        <div class="user-info-section">
+                            <div class="avatar">JP</div>
+                            <div>
+                                <h1 class="text-2xl font-semibold" th:text="'¡Hola, ' + ${miembro.nombre} + '!'">¡Hola, Juan!</h1>
+                                <p class="text-gray-600">Miembro <span th:text="${tipo}">Deportista</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="/reservas" class="px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition font-medium">
+                                Nueva Reserva
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contenido del Perfil -->
+                    <div class="profile-content">
+                        <!-- Información Personal -->
+                        <section class="profile-card">
+                            <h2 class="card-title">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Información Personal
+                            </h2>
+                            <div class="info-item">
+                                <span class="info-label">Nombre Completo</span>
+                                <span class="info-value" th:text="${miembro.nombre + ' ' + miembro.apellido}">Juan Pérez</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email</span>
+                                <span class="info-value" th:text="${miembro.email}">juan.perez@email.com</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Teléfono</span>
+                                <span class="info-value" th:text="${miembro.telefono}">555-0101</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Miembro desde</span>
+                                <span class="info-value" th:text="${miembro.fechaRegistro}">14 de enero, 2024</span>
+                            </div>
+                            <a href="/configuracion" class="w-full px-6 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium text-center block">
+                                Editar Perfil
+                            </a>
+                        </section>
+
+                        <!-- Suscripción -->
+                        <section class="profile-card">
+                            <h2 class="card-title">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                Suscripción
+                            </h2>
+                            <div class="info-item">
+                                <span class="info-label">Estado de membresía</span>
+                                <span class="info-value">
+                                    <span th:text="${miembro.membresiaActiva} ? 'Activa' : 'Inactiva'">Activa</span>
+                                </span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Rol en el sistema</span>
+                                <span class="info-value" th:text="${rolNombre}">Deportista</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Próximo pago</span>
+                                <span class="info-value">15 de enero, 2025</span>
+                            </div>
+                            <button class="w-full px-6 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
+                                Gestionar Suscripción
+                            </button>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script th:src="@{/sidebar.js}"></script>
+</body>
+</html>
